@@ -97,7 +97,7 @@
                                     if (!data.updated_at) {
                                         return;
                                     }
-                                    if (lastUpdated && data.updated_at !== lastUpdated) {
+                                    if (data.updated_at !== lastUpdated) {
                                         window.location.reload();
                                         return;
                                     }
