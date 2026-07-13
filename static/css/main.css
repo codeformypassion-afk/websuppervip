@@ -173,7 +173,7 @@ textarea {
     display: grid;
     grid-template-columns: minmax(0, 280px) 1fr;
     gap: 22px;
-    max-width: var(--max-width);
+    max-width: calc(var(--max-width) + 48px);
     width: min(100%, calc(100% - 48px));
     margin: 0 auto 32px;
     padding: 0 24px;
@@ -194,6 +194,7 @@ textarea {
     max-height: calc(100vh - 64px);
     width: 280px;
     transition: width 180ms ease, opacity 180ms ease, transform 180ms ease;
+    min-width: 240px;
 }
 
 .site-sidebar.is-collapsed {
@@ -822,11 +823,16 @@ button:disabled {
     .split-section,
     .author-banner,
     .table-shell {
-        width: min(100% - 24px, var(--max-width));
+        width: min(100% - 24px, 100%);
     }
 
     .footer-admin-actions {
         justify-content: stretch;
+    }
+
+    .app-body {
+        width: 100%;
+        padding: 0 16px;
     }
 }
 
@@ -1112,7 +1118,7 @@ button:disabled {
     color: var(--text);
 }
 
-.auth-shell,
+..auth-shell,
 .error-shell {
     min-height: calc(100vh - 230px);
     display: grid;
@@ -1122,6 +1128,8 @@ button:disabled {
 
 .auth-panel {
     width: min(100%, 460px);
+    max-width: 460px;
+    margin: 0 auto;
     padding: 32px;
 }
 
@@ -1129,6 +1137,17 @@ button:disabled {
 .page-heading h1,
 .manager-heading h1 {
     margin-bottom: 22px;
+}
+
+@media (max-width: 640px) {
+    .auth-shell,
+    .error-shell {
+        padding: 48px 16px;
+    }
+
+    .auth-panel {
+        padding: 24px;
+    }
 }
 
 label {
@@ -1521,6 +1540,57 @@ textarea:focus {
 
     .site-sidebar {
         display: block;
+    }
+}
+
+@media (min-width: 1440px) {
+    :root {
+        --max-width: 1400px;
+    }
+    .app-body {
+        padding: 0 32px;
+        width: min(100%, calc(100% - 64px));
+    }
+    .hero-content,
+    .section-band,
+    .manager-shell,
+    .form-shell,
+    .detail-shell,
+    .watch-shell,
+    .error-shell,
+    .dashboard-hero,
+    .dashboard-menu,
+    .split-section,
+    .author-banner,
+    .footer-inner {
+        width: min(100% - 64px, var(--max-width));
+    }
+}
+
+@media (min-width: 1920px) {
+    :root {
+        --max-width: 1600px;
+    }
+    .app-body {
+        gap: 28px;
+        padding: 0 40px;
+    }
+    .header-inner {
+        padding: 0 40px;
+    }
+    .hero-content,
+    .section-band,
+    .manager-shell,
+    .form-shell,
+    .detail-shell,
+    .watch-shell,
+    .error-shell,
+    .dashboard-hero,
+    .dashboard-menu,
+    .split-section,
+    .author-banner,
+    .footer-inner {
+        width: min(100% - 80px, var(--max-width));
     }
 }
 
