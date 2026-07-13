@@ -37,7 +37,7 @@
             {% endif %}
         </aside>
 
-        <section class="feature-panel chat-panel" data-chat-peer-id="{{ active_peer.id }}" data-chat-poll-url="{{ url_for('features.chat_poll', peer_id=active_peer.id) }}" data-chat-last-updated="{{ last_message.created_at.isoformat() if last_message else '' }}" data-chat-last-message-id="{{ last_message.id if last_message else '' }}">
+        <section class="feature-panel chat-panel"{% if active_peer %} data-chat-peer-id="{{ active_peer.id }}" data-chat-poll-url="{{ url_for('features.chat_poll', peer_id=active_peer.id) }}" data-chat-last-updated="{{ last_message.created_at.isoformat() if last_message else '' }}" data-chat-last-message-id="{{ last_message.id if last_message else '' }}"{% endif %}>
             {% if active_peer %}
                 <div class="panel-header">
                     <h2>{{ active_peer.username }}</h2>
