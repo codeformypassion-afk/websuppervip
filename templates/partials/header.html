@@ -1,10 +1,9 @@
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="{{ url_for('main.home') }}" aria-label="Home">
-            <div class="brand-mark">N</div>
+            <img class="brand-logo" src="{{ url_for('static', filename='img/logo.jpeg') }}" alt="{{ site_name }} logo">
             <div class="brand-copy">
                 <strong>{{ site_name }}</strong>
-                <span class="app-label">Workspace</span>
             </div>
         </a>
         <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
