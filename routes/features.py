@@ -427,6 +427,8 @@ def chat_poll(peer_id: int):
     return jsonify(
         {
             "updated_at": last_message.created_at.isoformat() if last_message else None,
+            "last_message_id": last_message.id if last_message else None,
+            "sender_id": last_message.sender_id if last_message else None,
         }
     )
 

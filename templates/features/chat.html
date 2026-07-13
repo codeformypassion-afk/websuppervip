@@ -37,7 +37,7 @@
             {% endif %}
         </aside>
 
-        <section class="feature-panel chat-panel" data-chat-peer-id="{{ active_peer.id }}" data-chat-last-updated="{{ last_message.created_at.isoformat() if last_message else '' }}">
+        <section class="feature-panel chat-panel" data-chat-peer-id="{{ active_peer.id }}" data-chat-poll-url="{{ url_for('features.chat_poll', peer_id=active_peer.id) }}" data-chat-last-updated="{{ last_message.created_at.isoformat() if last_message else '' }}" data-chat-last-message-id="{{ last_message.id if last_message else '' }}">
             {% if active_peer %}
                 <div class="panel-header">
                     <h2>{{ active_peer.username }}</h2>
@@ -80,11 +80,14 @@
                             return;
                         }
 
-                        var peerId = chatPanel.getAttribute('data-chat-peer-id');
+                        var pollUrl = chatPanel.getAttribute('data-chat-poll-url');
+                        var lastMessageId = Number(chatPanel.getAttribute('data-chat-last-message-id')) || null;
                         var lastUpdated = chatPanel.getAttribute('data-chat-last-updated');
+                        var currentUserId = {{ current_user.id | tojson }};
 
                         function pollChat() {
-                            fetch('/chat/' + peerId + '/poll', {
+                            fetch(pollUrl, {
+                                cache: 'no-store',
                                 credentials: 'same-origin',
                                 headers: {
                                     'X-Requested-With': 'XMLHttpRequest'
@@ -94,13 +97,22 @@
                                     return response.ok ? response.json() : Promise.reject();
                                 })
                                 .then(function (data) {
-                                    if (!data.updated_at) {
+                                    if (!data.last_message_id) {
                                         return;
                                     }
-                                    if (data.updated_at !== lastUpdated) {
+
+                                    var incomingMessageId = Number(data.last_message_id);
+                                    if (data.sender_id === currentUserId) {
+                                        lastMessageId = incomingMessageId;
+                                        lastUpdated = data.updated_at;
+                                        return;
+                                    }
+
+                                    if (!lastMessageId || incomingMessageId !== lastMessageId) {
                                         window.location.reload();
                                         return;
                                     }
+
                                     lastUpdated = data.updated_at;
                                 })
                                 .catch(function () {
@@ -108,7 +120,8 @@
                                 });
                         }
 
-                        setInterval(pollChat, 5000);
+                        pollChat();
+                        setInterval(pollChat, 2000);
                     });
                 </script>
             {% else %}
