@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ poster.title }} - {{ site_name }}{% endblock %}
+
+{% block content %}
+<section class="detail-shell">
+    <div class="detail-media">
+        <img src="{{ poster_image_url(poster) }}" alt="{{ poster.title }}">
+    </div>
+    <div class="detail-copy">
+        <span class="eyebrow">Poster Details</span>
+        <h1>{{ poster.title }}</h1>
+        <p>{{ poster.description }}</p>
+        <div class="detail-actions">
+            <a class="button primary" href="{{ url_for('media.poster_image_download', poster_id=poster.id) }}">Save img</a>
+            <a class="button secondary" href="{{ url_for('main.home') }}">Back Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
