@@ -166,7 +166,34 @@ textarea {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-actions .button {
+    min-height: 40px;
+    padding: 0 14px;
+}
+
+.header-actions .button.primary {
+    background: linear-gradient(135deg, var(--pink), var(--accent));
+    color: #10131b;
+}
+
+.header-actions .button.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 900px) {
+    .header-actions {
+        display: none;
+    }
 }
 
 .app-body {

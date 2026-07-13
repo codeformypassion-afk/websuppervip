@@ -43,6 +43,12 @@
                 <a class="nav-cta" href="{{ url_for('auth.register') }}">Register</a>
             {% endif %}
         </nav>
+        {% if not current_user.is_authenticated %}
+            <div class="header-actions">
+                <a class="button secondary" href="{{ url_for('auth.login') }}">Log in</a>
+                <a class="button primary" href="{{ url_for('auth.register') }}">Register</a>
+            </div>
+        {% endif %}
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">🌗</button>
     </div>
 </header>
